@@ -60,27 +60,28 @@ export default function FilesView() {
     for (const file of files) {
       if (!file.path) continue;
 
-      const parts = file.path.split('/');
+      const parts = file.path.split('/').filter(Boolean);
       let currentLevel = root;
 
       for (let i = 0; i < parts.length; i++) {
         const part = parts[i];
         const isLast = i === parts.length - 1;
+        const isDir = !part.includes('.');
 
         let existingNode = currentLevel.find((n) => n.name === part);
 
         if (!existingNode) {
           existingNode = {
             name: part,
-            isDir: !isLast,
-            children: !isLast ? [] : undefined,
+            isDir,
+            children: isDir ? [] : undefined,
             fullPath: parts.slice(0, i + 1).join('/'),
           };
           currentLevel.push(existingNode);
         }
 
-        if (!isLast) {
-          currentLevel = existingNode.children!;
+        if (!isLast && existingNode.children) {
+          currentLevel = existingNode.children;
         }
       }
     }
