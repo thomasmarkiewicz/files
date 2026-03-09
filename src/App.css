@@ -1,0 +1,140 @@
+#root {
+  max-width: 1280px;
+  padding: 2rem;
+}
+
+.user-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem;
+  max-width: 600px;
+}
+
+.user-form {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem;
+  align-items: top;
+  max-width: 600px;
+}
+
+.form-button {
+  width: 100px;
+}
+
+.form-button-submit {
+  background-color: rgb(19, 92, 68);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  max-width: 600px;
+}
+
+.form-error-indicator {
+  border-color: red;
+}
+
+.form-error-message {
+  color: red;
+  font-size: 0.9em;
+  grid-column: 2;
+  min-height: 1.2em
+}
+
+.form-error-message.invisible {
+  visibility: hidden;
+}
+
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 200px;
+  min-width: 200px;
+  background-color: #f5f5f5;
+  padding: 1rem;
+  border-right: 1px solid #ddd;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  margin-bottom: 0.5rem
+}
+
+.sidebar a {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  text-decoration: none;
+  color: #333;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.sidebar a:hover {
+  background-color: #e9e9e9;
+}
+
+.sidebar a.active {
+  background-color: #007bff;
+  color: white;
+}
+
+.main-content {
+  flex: 1;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+/* Remove bullets and style as rounded squares */
+.main-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.main-content li {
+  background-color: #f0f0f0;
+  color: #333;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.main-content li .active {
+  background-color: #007bff;
+  color: white;
+}
+
+.main-content li:hover {
+  background-color: #e0e0e0;
+}
+
+/* Style nested lists with different colors */
+.main-content li li {
+  background-color: #f8f8f8;
+  margin-left: 1rem;
+  margin-top: 0.25rem;
+}
+
+.main-content li li:hover {
+  background-color: #eeeeee;
+}
